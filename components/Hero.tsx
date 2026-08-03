@@ -90,12 +90,13 @@ export default function Hero() {
             </a>
 
             <a
-              href="/cv.pdf"
-              download="Curriculo-Kaua-Tangari.pdf"
+              href="https://www.linkedin.com/in/kau%C3%A3-tangari-5b94021b3/"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-8 py-4 border border-dark-border bg-dark-container/60 text-white font-semibold transition-colors hover:border-accent-cyan/40"
             >
               <Download className="w-4 h-4" />
-              Download CV
+              Ver LinkedIn
             </a>
           </motion.div>
         </motion.div>

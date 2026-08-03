@@ -82,16 +82,17 @@ export default function Contact() {
           <div className="flex-1">
             <h3 className="font-display font-semibold text-white mb-1">Currículo</h3>
             <p className="text-sm text-white/45">
-              PDF com experiência, stacks e formação.
+              Experiência e formação no LinkedIn — ou peça o PDF por e-mail/WhatsApp.
             </p>
           </div>
           <a
-            href="/cv.pdf"
-            download="Curriculo-Kaua-Tangari.pdf"
+            href="https://www.linkedin.com/in/kau%C3%A3-tangari-5b94021b3/"
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 bg-accent-cyan px-6 py-3 text-sm font-semibold text-dark-bg transition-opacity hover:opacity-90"
           >
             <Download className="w-4 h-4" />
-            Download CV
+            Abrir LinkedIn
           </a>
         </motion.div>
 
