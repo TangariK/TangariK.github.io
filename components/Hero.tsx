@@ -2,8 +2,45 @@
 
 import { motion } from 'framer-motion'
 import { Download, ArrowRight } from 'lucide-react'
+import { useLanguage } from '@/contexts/LanguageContext'
+
+const copy = {
+  pt: {
+    eyebrow: 'Contagem, Brasil · Full-stack',
+    tagline: 'Full-stack em fintech, SaaS e automações com IA',
+    description: (
+      <>
+        Construo produtos de ponta a ponta — schema, API e interface — com
+        TypeScript, Next.js e Node. Hoje em produção na{' '}
+        <span className="text-white/75">Ether Exchange</span>, com background
+        em automação e startups.
+      </>
+    ),
+    viewProjects: 'Ver projetos',
+    downloadCv: 'Download CV',
+    cvUrl: '/resume/curriculo-pt.pdf',
+  },
+  en: {
+    eyebrow: 'Contagem, Brazil · Full-stack',
+    tagline: 'Full-stack engineer in fintech, SaaS, and AI automation',
+    description: (
+      <>
+        I build products end to end — schema, API, and interface — with
+        TypeScript, Next.js, and Node. Currently in production at{' '}
+        <span className="text-white/75">Ether Exchange</span>, with a
+        background in automation and startups.
+      </>
+    ),
+    viewProjects: 'View projects',
+    downloadCv: 'Download CV',
+    cvUrl: '/resume/resume-en.pdf',
+  },
+}
 
 export default function Hero() {
+  const { lang } = useLanguage()
+  const t = copy[lang]
+
   return (
     <section
       id="home"
@@ -35,7 +72,7 @@ export default function Hero() {
             transition={{ delay: 0.1 }}
             className="text-sm font-medium tracking-[0.2em] text-accent-cyan uppercase"
           >
-            Contagem, Brasil · Full-stack
+            {t.eyebrow}
           </motion.p>
 
           <h1 className="font-display text-5xl md:text-7xl lg:text-8xl font-bold leading-[0.95] tracking-tight">
@@ -52,13 +89,10 @@ export default function Hero() {
             className="max-w-2xl space-y-4"
           >
             <p className="font-display text-xl md:text-2xl text-white/80 font-medium">
-              Full-stack em fintech, SaaS e automações com IA
+              {t.tagline}
             </p>
             <p className="text-base md:text-lg text-white/50 leading-relaxed">
-              Construo produtos de ponta a ponta — schema, API e interface —
-              com TypeScript, Next.js e Node. Hoje em produção na{' '}
-              <span className="text-white/75">Ether Exchange</span>, com
-              background em automação e startups.
+              {t.description}
             </p>
           </motion.div>
 
@@ -85,18 +119,17 @@ export default function Hero() {
               href="#projetos"
               className="group inline-flex items-center gap-2 px-8 py-4 bg-accent-cyan text-dark-bg font-semibold transition-opacity hover:opacity-90"
             >
-              Ver projetos
+              {t.viewProjects}
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </a>
 
             <a
-              href="https://www.linkedin.com/in/kau%C3%A3-tangari-5b94021b3/"
-              target="_blank"
-              rel="noopener noreferrer"
+              href={t.cvUrl}
+              download
               className="inline-flex items-center gap-2 px-8 py-4 border border-dark-border bg-dark-container/60 text-white font-semibold transition-colors hover:border-accent-cyan/40"
             >
               <Download className="w-4 h-4" />
-              Ver LinkedIn
+              {t.downloadCv}
             </a>
           </motion.div>
         </motion.div>

@@ -30,7 +30,8 @@ Case studies (sem código proprietário): [portfolio-cases](https://github.com/T
 
 - **Next.js 14** (App Router) + **TypeScript**
 - **Tailwind CSS** + **Framer Motion**
-- **Lucide React** (ícones)
+- **Lucide React** (ícones de UI) + **Devicon** via CDN (ícones de tecnologia)
+- **Recharts** (radar de skills)
 - Export estático (`output: 'export'`) → **GitHub Pages**
 
 ## Estrutura
@@ -41,18 +42,20 @@ Case studies (sem código proprietário): [portfolio-cases](https://github.com/T
 │   ├── page.tsx         # Intro (Journey) → portfólio
 │   └── globals.css      # Tema e utilitários
 ├── components/
-│   ├── Journey.tsx      # Intro com skip + highlights
+│   ├── Journey.tsx      # Intro com skip + drag/swipe
 │   ├── Header.tsx
 │   ├── Hero.tsx
-│   ├── Technologies.tsx
-│   ├── Projects.tsx     # Cards com demos / repos públicos
-│   ├── Experience.tsx   # Ether, startups, IA, AeroEngenharia
+│   ├── Technologies.tsx # Ícones + modal de detalhe, radar de skills, soft skills
+│   ├── Projects.tsx     # Cards com demos / repos públicos + tags (papel/categoria/período)
+│   ├── Experience.tsx   # Histórico completo (Ether, Sítio Fácil, TruckNav, Prisma...)
 │   ├── About.tsx
-│   ├── Contact.tsx
+│   ├── Contact.tsx      # Redes + downloads de currículo (PT/EN, PDF/Word)
 │   └── WhatsAppButton.tsx
 ├── public/
-│   ├── cv.pdf
-│   └── technologies/    # Ícones + CV original
+│   └── resume/           # Currículo "atual" — nomes fixos, o que o site linka
+├── resume/
+│   ├── versions/          # Arquivo interno de versões datadas do currículo
+│   └── README.md          # Como atualizar/versionar o currículo
 └── .github/workflows/
     └── deploy.yml       # Build + GitHub Pages
 ```
@@ -98,7 +101,8 @@ npm run build
 | Texto do hero | `components/Hero.tsx` |
 | Contato / redes | `components/Contact.tsx` |
 | Cores | `tailwind.config.ts` |
-| CV | `public/cv.pdf` |
+| Tecnologias / soft skills / radar | `components/Technologies.tsx` |
+| Currículo (atualizar versão) | `public/resume/` — veja `resume/README.md` |
 
 ## Licença
 

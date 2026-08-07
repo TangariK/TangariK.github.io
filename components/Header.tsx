@@ -3,19 +3,39 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
+import { useLanguage } from '@/contexts/LanguageContext'
+import LanguageToggle from './LanguageToggle'
 
-const navItems = [
-  { name: 'Home', href: '#home' },
-  { name: 'Stack', href: '#tecnologias' },
-  { name: 'Projetos', href: '#projetos' },
-  { name: 'Experiência', href: '#experiencia' },
-  { name: 'Sobre', href: '#sobre' },
-  { name: 'Contato', href: '#contato' },
-]
+const navItems = {
+  pt: [
+    { name: 'Home', href: '#home' },
+    { name: 'Stack', href: '#tecnologias' },
+    { name: 'Projetos', href: '#projetos' },
+    { name: 'Experiência', href: '#experiencia' },
+    { name: 'Sobre', href: '#sobre' },
+    { name: 'Contato', href: '#contato' },
+  ],
+  en: [
+    { name: 'Home', href: '#home' },
+    { name: 'Stack', href: '#tecnologias' },
+    { name: 'Projects', href: '#projetos' },
+    { name: 'Experience', href: '#experiencia' },
+    { name: 'About', href: '#sobre' },
+    { name: 'Contact', href: '#contato' },
+  ],
+}
+
+const copy = {
+  pt: { openMenu: 'Abrir menu' },
+  en: { openMenu: 'Open menu' },
+}
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const { lang } = useLanguage()
+  const items = navItems[lang]
+  const t = copy[lang]
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20)
@@ -44,7 +64,7 @@ export default function Header() {
           </a>
 
           <ul className="hidden lg:flex items-center gap-7">
-            {navItems.map((item) => (
+            {items.map((item) => (
               <li key={item.name}>
                 <a
                   href={item.href}
@@ -56,13 +76,20 @@ export default function Header() {
             ))}
           </ul>
 
-          <button
-            className="lg:hidden text-white p-2"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Abrir menu"
-          >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
+          <div className="hidden lg:block">
+            <LanguageToggle />
+          </div>
+
+          <div className="flex items-center gap-3 lg:hidden">
+            <LanguageToggle />
+            <button
+              className="text-white p-2"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label={t.openMenu}
+            >
+              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
         </div>
 
         <AnimatePresence>
@@ -74,7 +101,7 @@ export default function Header() {
               className="lg:hidden mt-3 border-t border-dark-border overflow-hidden"
             >
               <ul className="flex flex-col gap-1 py-3">
-                {navItems.map((item) => (
+                {items.map((item) => (
                   <li key={item.name}>
                     <a
                       href={item.href}

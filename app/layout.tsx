@@ -1,14 +1,15 @@
 import type { Metadata } from 'next'
 import './globals.css'
 import WhatsAppButton from '@/components/WhatsAppButton'
+import { LanguageProvider } from '@/contexts/LanguageContext'
 
 export const metadata: Metadata = {
-  title: 'Kauã Tangari — Full-stack Engineer',
+  title: 'Portfólio — Kauã Tangari',
   description:
     'Full-stack em Contagem, Brasil. TypeScript, Next.js e Node — fintech (Ether Exchange), SaaS, marketplaces e chatbots com IA.',
   authors: [{ name: 'Kauã Tangari Campos' }],
   openGraph: {
-    title: 'Kauã Tangari — Full-stack Engineer',
+    title: 'Portfólio — Kauã Tangari',
     description:
       'Produtos full-stack: fintech, SaaS, marketplaces e automações com IA.',
     type: 'website',
@@ -32,8 +33,10 @@ export default function RootLayout({
         />
       </head>
       <body className="font-sans antialiased">
-        {children}
-        <WhatsAppButton />
+        <LanguageProvider>
+          {children}
+          <WhatsAppButton />
+        </LanguageProvider>
       </body>
     </html>
   )
